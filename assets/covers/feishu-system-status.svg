@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="飞书审批驱动系统状态 封面">
+  <defs>
+    <linearGradient id="fs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070d1a"/>
+      <stop offset=".55" stop-color="#060b15"/>
+      <stop offset="1" stop-color="#04070d"/>
+    </linearGradient>
+    <pattern id="fs-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#3370ff" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fs-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3370ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#3370ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fs-glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fs-col" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#3370ff" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#fs-bg)"/>
+  <rect width="1200" height="675" fill="url(#fs-grid)"/>
+  <ellipse cx="600" cy="300" rx="520" ry="300" fill="url(#fs-glow)"/>
+  <ellipse cx="1080" cy="520" rx="360" ry="220" fill="url(#fs-glow2)"/>
+
+  <!-- 标题 -->
+  <text x="72" y="146" font-family="ui-monospace,Consolas,monospace" font-size="14"
+        fill="#4a6285" letter-spacing="2.6">CASE 02 / FEISHU INTEGRATION · 2026</text>
+  <text x="70" y="222" font-family="system-ui,sans-serif" font-size="56" font-weight="700"
+        fill="#e9f1ff" letter-spacing="-1">FEISHU STATUS</text>
+  <text x="72" y="258" font-family="ui-monospace,Consolas,monospace" font-size="16"
+        fill="#5b9bff" letter-spacing="3.1">APPROVAL EVENT → SYSTEM STATUS</text>
+  <line x1="72" y1="288" x2="560" y2="288" stroke="#ffffff" stroke-opacity=".14"/>
+
+  <text x="72" y="330" font-family="system-ui,sans-serif" font-size="17" fill="#8aa0bd">审批通过就开状态，驳回撤销就关</text>
+  <text x="72" y="360" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#647d9c">事件先落库再 ACK · 唯一 event_id 去重</text>
+  <text x="72" y="390" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#647d9c">时间区间聚合 · 到点开启 · 指数退避重试</text>
+
+  <!-- 流程：审批 → SQLite → 状态 -->
+  <g>
+    <!-- 审批单 -->
+    <rect x="72" y="440" width="196" height="118" rx="14" fill="#fb923c" fill-opacity=".09"
+          stroke="#fb923c" stroke-opacity=".45" stroke-width="1.5"/>
+    <text x="92" y="470" font-family="ui-monospace,Consolas,monospace" font-size="11.5"
+          fill="#c89266" letter-spacing="1.6">APPROVAL</text>
+    <text x="92" y="498" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#fb923c">APPROVED ✓</text>
+    <text x="92" y="520" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#7f8ea3">REJECTED ✕</text>
+    <text x="92" y="542" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#7f8ea3">REVERTED ↺</text>
+
+    <!-- 箭头 1 -->
+    <line x1="276" y1="499" x2="404" y2="499" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+    <path d="M400 493 L412 499 L400 505 Z" fill="#ffffff" fill-opacity=".35"/>
+    <text x="286" y="488" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#4a6285" letter-spacing="1.2">HTTP</text>
+
+    <!-- SQLite 柱 -->
+    <ellipse cx="540" cy="452" rx="84" ry="20" fill="url(#fs-col)" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="456" y="452" width="168" height="96" fill="#0b1522" fill-opacity=".9" stroke="#22d3ee" stroke-opacity=".38" stroke-width="1.5"/>
+    <ellipse cx="540" cy="548" rx="84" ry="20" fill="#0b1522" fill-opacity=".9" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5"/>
+    <line x1="456" y1="488" x2="624" y2="488" stroke="#22d3ee" stroke-opacity=".24"/>
+    <text x="540" y="474" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12"
+          fill="#7dd3fc" letter-spacing="1.4">SQLite</text>
+    <text x="540" y="518" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#5c7d99">event_id UNIQUE · tx → ACK</text>
+    <text x="540" y="586" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11"
+          fill="#4a6285" letter-spacing="1.2">重启可恢复 · 死信重投</text>
+
+    <!-- 箭头 2 -->
+    <line x1="636" y1="499" x2="764" y2="499" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+    <path d="M760 493 L772 499 L760 505 Z" fill="#ffffff" fill-opacity=".35"/>
+    <text x="646" y="488" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#4a6285" letter-spacing="1.2">SCHEDULER</text>
+
+    <!-- 状态胶囊 -->
+    <rect x="800" y="440" width="300" height="38" rx="19" fill="#fb923c" fill-opacity=".13"
+          stroke="#fb923c" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="824" cy="459" r="5" fill="#fb923c"/>
+    <text x="840" y="464" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#fdba74">OVERTIME · 加班</text>
+    <text x="1078" y="464" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#8a6547">batch_open</text>
+
+    <rect x="800" y="488" width="300" height="38" rx="19" fill="#34d399" fill-opacity=".11"
+          stroke="#34d399" stroke-opacity=".45" stroke-width="1.4"/>
+    <circle cx="824" cy="507" r="5" fill="#34d399"/>
+    <text x="840" y="512" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#86efac">OUTING · 外出</text>
+    <text x="1078" y="512" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#48786a">batch_close</text>
+
+    <rect x="800" y="536" width="300" height="38" rx="19" fill="#3b82f6" fill-opacity=".13"
+          stroke="#3b82f6" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="824" cy="555" r="5" fill="#60a5fa"/>
+    <text x="840" y="560" font-family="ui-monospace,Consolas,monospace" font-size="13"
+          fill="#93c5fd">TRIP · 出差</text>
+    <text x="1078" y="560" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="10.5"
+          fill="#4a6589">priority TRIP&gt;OUT&gt;OT</text>
+
+    <text x="1128" y="600" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+          font-size="11" fill="#3f4d5a" letter-spacing="2">PRIVATE REPOSITORY</text>
+  </g>
+</svg>

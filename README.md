@@ -26,11 +26,12 @@
 | # | 项目 | 方向 | 技术栈 | 状态 |
 |---|------|------|--------|------|
 | 01 | [SP-WG200C 厕位监测系统](#01-sp-wg200c-厕位监测系统) | IoT · 全栈 | Spring Boot / Vue 3 / EMQX / MySQL / Redis / Docker | 可运行 · 私有 |
-| 02 | 示例 · 桌面工具 | 桌面端 | C# / .NET / WinForms | 可运行 · 私有 |
-| 03 | 示例 · 小程序 | 移动端 | uni-app / Vue 3 / 云开发 | 开发中 · 私有 |
-| 04 | 示例 · 自动化脚本 | 自动化 | Python / Playwright / PowerShell | 可运行 · 公开 |
+| 02 | [飞书审批驱动的系统状态](#02-飞书审批驱动的系统状态) | 企业集成 · 自动化 | Java 17 / 飞书 oapi-sdk / SQLite / Docker | 可运行 · 私有 |
+| 03 | 示例 · 桌面工具 | 桌面端 | C# / .NET / WinForms | 可运行 · 私有 |
+| 04 | 示例 · 小程序 | 移动端 | uni-app / Vue 3 / 云开发 | 开发中 · 私有 |
+| 05 | 示例 · 自动化脚本 | 自动化 | Python / Playwright / PowerShell | 可运行 · 公开 |
 
-> 02–04 是仓库自带的**占位条目**，用来演示卡片布局。在 `data/projects.js` 里改成你自己的项目，或直接删掉。
+> 03–05 是仓库自带的**占位条目**，用来演示卡片布局。在 `data/projects.js` 里改成你自己的项目，或直接删掉。
 
 ---
 
@@ -83,13 +84,57 @@ SP-WG200C 网关 → MQTT/EMQX → Spring Boot → MySQL + Redis → WebSocket �
 
 ---
 
+### 02. 飞书审批驱动的系统状态
+
+> 加班 / 外出 / 出差审批的状态变化，自动映射成飞书个人系统状态的开关——审批通过到点开启，驳回 / 撤销 / 删除立即关闭。
+
+```
+飞书审批事件 → SQLite（event_id 去重 + 事务 ACK）→ 到点调度 → batch_open / batch_close → 重试与对账
+```
+
+| 指标 | 值 |
+|------|----|
+| 审批类型 | 3（加班 / 外出 / 出差） |
+| 规模 | 40 个主类 · 60 个测试类 · 约 2 万行 Java |
+| 事件恢复 | 重启恢复 PENDING / PROCESSING / FAILED，指数退避至 300s |
+| 交付形态 | Shade 可执行 JAR / Docker Compose / systemd / Windows 服务 |
+
+**关键设计**
+
+- **先落库再 ACK**：回调事件写入 SQLite 事务后才确认，唯一 `event_id` 去重；进程崩溃重启后未完成事件继续执行。
+- **时间语义分层**：APPROVED 不立即开启，到单据开始时间才 `batch_open`，并带 `end_time` 由飞书到点自动关闭；驳回 / 撤销 / 删除 / 撤回则立即关闭。
+- **区间聚合**：同一人同一状态的多张单据按有效时段聚合，重叠与非连续行程都不会误关——所有来源失效才 `batch_close`。
+- **优先级不硬编码**：业务序 `TRIP > OUT > OVERTIME` 叠加夜间分段例外；priority 读租户已占用集合后动态分配，冲突 `2005005` 重算并写审计。
+- **离线对账 + 补偿**：窗口拆分 → 检查点恢复 → 分页拉取（`has_more=false` 才判完成）→ 跨页去重 → 差异分类 → 幂等补偿任务，失败窗口从 60s 起退避、5 次转死信。
+- **运维可见**：`/admin` 只读控制台（Token 鉴权、手动触发拉取、审计日志）、`HEALTHY / DEGRADED / UNHEALTHY` 合成评级、`/health` 与 `/health/detail`，输出不含 token / open_id 明文。
+
+<details>
+<summary>展开：处理流程</summary>
+
+```
+飞书审批事件
+   ├─ 长连接：官方 SDK EventDispatcher 回调（加班 / 外出 / 出差）
+   └─ Webhook：POST → 签名校验 → AES 解密 → Verify Token
+                └─ event_id 去重 → SQLite 事务提交 → 200
+                             │
+                             └→ 到开始时间才调度
+                                  ├─ 解析 open_id / 起止时间（显式时区）
+                                  ├─ APPROVED → batch_open(end_time = 单据结束)
+                                  └─ REJECTED / CANCELED / REVERTED / DELETED
+                                       └ 聚合后 batch_close
+                                            └ 失败指数退避重试，完成状态永久留档
+```
+</details>
+
+---
+
 ## 技能
 
 | 分组 | 内容 |
 |------|------|
-| Backend | Java 17 · Spring Boot · Spring Data JPA · REST · WebSocket · MQTT / Spring Integration |
+| Backend | Java 17 · Spring Boot · Spring Data JPA · REST · WebSocket · MQTT / Spring Integration · 飞书开放平台 SDK · JUnit 5 |
 | Frontend | Vue 3 · Vite · 原生 JS · HTML / CSS · 响应式布局 · WebSocket 客户端 |
-| Infra & Data | Docker / Compose · MySQL 8 · Redis · EMQX · Nginx · Prometheus / Actuator |
+| Infra & Data | Docker / Compose · MySQL 8 · SQLite · Redis · EMQX · Nginx · Prometheus / Actuator |
 | Tooling | Git / Gitee · PowerShell · Node.js · Linux 运维 · 压力测试脚本 |
 
 ---
@@ -135,6 +180,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 
 ## 更新日志
 
+- **2026-12** 收录「飞书审批驱动的系统状态」：审批事件 → 系统状态的可靠性链路、离线对账与补偿。
 - **2026-12** 仓库建立：数据驱动的单页作品集，收录 SP-WG200C 厕位监测系统。
 
 ## 许可
