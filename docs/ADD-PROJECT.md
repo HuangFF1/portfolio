@@ -6,7 +6,7 @@
 
 ```powershell
 # 在仓库根目录
-pwsh -File scripts/add-project.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 ```
 
 按提示填：项目名、一句话简介、详细描述、技术栈（逗号分隔）、标签（逗号分隔）、年份、是否私有。脚本会把新条目插到 `projects: [` 之后，id 自动生成。
@@ -14,12 +14,12 @@ pwsh -File scripts/add-project.ps1
 想一次给全参数（不交互）：
 
 ```powershell
-pwsh -File scripts/add-project.ps1 `
+powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1 `
   -Name "内部工单系统" `
   -Tagline "把散落在群里的需求收进一张看板" `
   -Summary "Spring Boot + Vue 3 的轻量工单平台，含权限、通知与统计。" `
-  -Stack "Spring Boot","Vue 3","MySQL","Redis" `
-  -Tags "全栈","后台" `
+  -Stack "Spring Boot,Vue 3,MySQL,Redis" `
+  -Tags "全栈,后台" `
   -Year 2026 -Private
 ```
 

@@ -1,4 +1,4 @@
-# 交互式往 data/projects.js 追加一条项目
+﻿# 交互式往 data/projects.js 追加一条项目
 # 用法：pwsh -File scripts/add-project.ps1
 # 或：  pwsh -File scripts/add-project.ps1 -Name "X" -Tagline "Y" -Stack "A","B" -Private
 
@@ -49,17 +49,20 @@ if (-not $PSBoundParameters.ContainsKey('Private')) {
   $Private = -not ($ans -match '^(n|no|否|公开)$')
 }
 
+# -File 方式调用时，数组参数会被当成一个字符串传进来，这里兼容 "A,B"
+if ($Stack -and $Stack.Count -eq 1 -and $Stack[0] -match '[,，、]') { $Stack = SplitList $Stack[0] }
+if ($Tags -and $Tags.Count -eq 1 -and $Tags[0] -match '[,，、]') { $Tags = SplitList $Tags[0] }
+
 # ---------- 生成条目 ----------
 $stamp = Get-Date -Format 'yyyyMMddHHmmss'
 $slug  = ($Name.ToLower() -replace '[^\p{L}\p{N}]+', '-' ).Trim('-')
-if (-not $slug) { $slug = 'project' }
+if (-not $slug -or $slug -notmatch '[a-z0-9]') { $slug = 'project' }
 $id = "$slug-$stamp"
 
 $q = { param($s) '"' + ($s -replace '\\', '\\' -replace '"', '\"') + '"' }
 $arr = { param($list) if (-not $list -or $list.Count -eq 0) { '[]' } else { '[ ' + (($list | ForEach-Object { & $q $_ }) -join ', ') + ' ]' } }
 
-$hl = if ($Summary) { @('一句话说清这个项目解决了什么问题', '说明一个关键设计决策，以及为什么这样做', '给出结果或数字，比如耗时从 X 降到 Y') }
-       else { @('一句话说清这个项目解决了什么问题', '说明一个关键设计决策，以及为什么这样做', '给出结果或数字，比如耗时从 X 降到 Y') }
+$hl = @('一句话说清这个项目解决了什么问题', '说明一个关键设计决策，以及为什么这样做', '给出结果或数字，比如耗时从 X 降到 Y')
 
 $lines = @()
 $lines += '    {'
@@ -75,8 +78,8 @@ $lines += ('      status: "开发中",')
 $lines += ('      cover: '     + (& $q $Cover) + ',')
 if ($Repo) { $lines += ('      repo: ' + (& $q $Repo) + ',') }
 $lines += '      metrics: [],'
-$lines += ('      highlights: ' + (& $arr $hl))
-if ($Note) { $lines += ('      ,note: ' + (& $q $Note)) }
+$lines += ('      highlights: ' + (& $arr $hl) + ',')
+if ($Note) { $lines += ('      note: ' + (& $q $Note) + ',') }
 $lines += '    },'
 
 $block = ($lines -join "`r`n")
@@ -90,9 +93,14 @@ $newText = $text.Insert($idx, "`r`n" + $block)
 [System.IO.File]::WriteAllText($DataFile, $newText, (New-Object System.Text.UTF8Encoding($false)))
 
 # ---------- 自检 ----------
-$ok = $true
-try { node --check $DataFile *> $null } catch { $ok = $false }
-if ($LASTEXITCODE -ne 0) { $ok = $false }
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+$ok = $false
+if (Get-Command node -ErrorAction SilentlyContinue) {
+  & node --check $DataFile 2>&1 | Out-Null
+  $ok = ($LASTEXITCODE -eq 0)
+}
+$ErrorActionPreference = $prevEap
 
 Write-Host ''
 Write-Host "已写入：$DataFile" -ForegroundColor Green

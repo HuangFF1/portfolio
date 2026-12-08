@@ -130,7 +130,7 @@ npx --yes serve .
 不想手写？跑交互式脚本：
 
 ```powershell
-pwsh -File scripts/add-project.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 ```
 
 ## 更新日志
