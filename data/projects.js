@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     name: "夏晴眩",
     slug: "summer-clear-sky",
     status: "OPEN FOR COLLABORATION",
-    tagline: "从硬件网关的原始报文，到数据库里的一条历史记录，再到屏幕上一格实时状态 —— 我负责把这三段接成能跑起来的东西。",
+    tagline: "传感器的一次触发、审批单的一次通过、本机端口的一次占用——本质上都是信号。我的活是把它们接成能跑、能恢复、能运维的系统。",
     gitee: "https://gitee.com/summer-clear-sky",
     email: "",          // 填上邮箱才会出现在「联系」区，例如 "you@example.com"
     website: "",        // 可选，个人博客 / 简历页
