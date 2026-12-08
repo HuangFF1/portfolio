@@ -23,6 +23,7 @@ window.PORTFOLIO = {
   /* ---------------- 技能矩阵 ---------------- */
   skills: [
     { group: "Backend", items: ["Java 17", "Spring Boot", "Spring Data JPA", "REST API", "WebSocket", "MQTT / Spring Integration", "飞书开放平台 SDK", "JUnit 5"] },
+    { group: "Desktop", items: ["C# / .NET 8", "WPF / XAML", "MVVM", "Win32 P/Invoke", "WMI", "Docker Engine API", "Inno Setup", "xUnit"] },
     { group: "Frontend", items: ["Vue 3", "Vite", "原生 JS", "HTML / CSS", "响应式布局", "WebSocket 客户端"] },
     { group: "Infra & Data", items: ["Docker / Compose", "MySQL 8", "SQLite", "Redis", "EMQX", "Nginx", "Prometheus / Actuator"] },
     { group: "Tooling", items: ["Git / Gitee", "PowerShell", "Node.js", "Linux 运维", "压力测试脚本"] }
@@ -94,58 +95,36 @@ window.PORTFOLIO = {
       note: "代码私有 · 可申请演示"
     },
 
-    /* ↓↓↓ 下面三条是结构示例：换成你自己的项目，或直接删掉 ↓↓↓ */
     {
-      id: "sample-desktop",
-      name: "示例 · 桌面工具",
-      en: "Desktop Utility",
-      tagline: "把重复操作收进一个托盘图标里",
-      summary: "一条占位条目，用来展示卡片布局：把 name / tagline / summary / stack / highlights 换成你的项目真实内容即可。",
-      tags: ["桌面端", "工具"],
-      stack: ["C#", ".NET", "WinForms"],
+      id: "port-guardian",
+      name: "PortGuardian 端口管理工具",
+      en: "Port Guardian",
+      tagline: "看清本机谁占了端口，并且安全地结束它",
+      summary: "面向 Windows 10/11 的本地端口查看与进程管理工具：IP Helper API 直接读 TCP/UDP、IPv4/IPv6 端口表，关联进程名称、路径、启动时间、运行用户与内存；识别 MQTT / Spring Boot / MySQL / Redis / PostgreSQL / EMQX 等开发服务，区分 Docker、WSL 与 VMware / VirtualBox / Hyper-V / QEMU 环境。C# + .NET 8 + WPF，自包含单文件 EXE，托盘常驻并监控端口变化。",
+      tags: ["桌面端", "Windows", "工具"],
+      stack: ["C#", ".NET 8", "WPF", "Win32 P/Invoke", "Docker Engine API", "WMI", "xUnit", "Inno Setup"],
       private: true,
-      year: 2025,
+      year: 2026,
       status: "可运行",
       order: 3,
-      cover: "assets/covers/sample-a.svg",
-      metrics: [{ label: "功能模块", value: "6" }],
-      highlights: ["条目结构示例：一条能说清「解决什么问题」的亮点", "第二条亮点：用了什么关键设计", "第三条亮点：结果或数据，比如耗时从 X 降到 Y"],
-      note: "占位条目"
-    },
-    {
-      id: "sample-miniapp",
-      name: "示例 · 小程序",
-      en: "Mini Program",
-      tagline: "扫码即用的轻量业务入口",
-      summary: "另一条占位条目，展示不同标签与配色在网格中的排布效果。",
-      tags: ["移动端", "小程序"],
-      stack: ["uni-app", "Vue 3", "云开发"],
-      private: true,
-      year: 2025,
-      status: "开发中",
-      order: 4,
-      cover: "assets/covers/sample-b.svg",
-      metrics: [{ label: "页面", value: "12" }],
-      highlights: ["占位：说明业务场景", "占位：说明你负责的部分", "占位：说明上线后的效果"],
-      note: "占位条目"
-    },
-    {
-      id: "sample-automation",
-      name: "示例 · 自动化脚本",
-      en: "Automation Toolkit",
-      tagline: "把每天的手工流程压成一个命令",
-      summary: "第三条占位条目，展示「公开仓库」状态下的卡片与详情按钮差异。",
-      tags: ["自动化", "工具"],
-      stack: ["Python", "Playwright", "PowerShell"],
-      private: false,
-      year: 2024,
-      status: "可运行",
-      order: 5,
-      cover: "assets/covers/sample-c.svg",
-      repo: "https://gitee.com/summer-clear-sky/REPO",
-      metrics: [{ label: "节省工时", value: "~2h/天" }],
-      highlights: ["占位：输入是什么、输出是什么", "占位：异常与重试怎么处理", "占位：如何验证结果正确"],
-      note: "占位条目"
+      cover: "assets/covers/port-guardian.svg",
+      repo: "https://gitee.com/summer-clear-sky/port-guardian",
+      metrics: [
+        { label: "代码行", value: "7.5k" },
+        { label: "测试文件", value: "22" },
+        { label: "页签", value: "3" },
+        { label: "发布形态", value: "单 EXE" }
+      ],
+      highlights: [
+        "端口数据直取内核表：iphlpapi.dll 的 GetExtendedTcpTable / GetExtendedUdpTable，TCP、UDP、IPv4、IPv6 一次取全；ERROR_INSUFFICIENT_BUFFER 触发缓冲重取（最多 3 轮），进程信息按 4 路并发补齐，扫描期间界面不阻塞",
+        "结束进程三重校验：系统关键进程保护名单（system / svchost / lsass / csrss…）+ 完整进程树递归检查 + 操作前复核 PID、进程名、启动时间，任一项对不上就拒绝执行",
+        "端口变化监控不误报：首个快照只作为基线，已有监听不会被当成新开放；之后按 endpoint 做 diff，产出 PORT_OPEN / PORT_CLOSED 并写入 operation.log",
+        "归属识别三层：WMI 取进程命令行 → 服务分类器判断开发服务 → 再区分 Docker（npipe / unix socket 调 Engine API 拿容器与发布端口）、WSL 转发，以及 VMware / VirtualBox / Hyper-V / QEMU 宿主进程",
+        "桌面工程细节：自包含单文件 EXE（无需装 .NET）+ Inno Setup 安装包；托盘常驻、单实例命令转发（--minimized / --open / --exit）、HKCU 开机启动，配置用同目录临时文件原子替换",
+        "设计系统先行：design.md 冻结 Blue Night Workspace 的配色、字号、间距与组件规格（对比度不低于 4.5:1），页面只准引用主题资源，不许自行新增近似色",
+        "远程扩展：新增 Agent 与 Remote.Contracts（节点身份、心跳、快照与增量检测），并留下 24 小时 soak 验证记录与 RC1 压力/ TCP / UDP / Docker 证据目录"
+      ],
+      note: "代码私有 · 可申请演示"
     }
   ]
 };

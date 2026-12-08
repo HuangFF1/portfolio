@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="PortGuardian 本地端口管理工具封面">
+  <defs>
+    <linearGradient id="pg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07182e"/>
+      <stop offset=".5" stop-color="#08203a"/>
+      <stop offset="1" stop-color="#050f1d"/>
+    </linearGradient>
+    <radialGradient id="pg-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2d7ff9" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#2d7ff9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pg-glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7357ff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#7357ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pg-win">
+      <rect x="620" y="140" width="508" height="420" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#pg-bg)"/>
+  <ellipse cx="900" cy="120" rx="470" ry="300" fill="url(#pg-glow)"/>
+  <ellipse cx="120" cy="600" rx="380" ry="240" fill="url(#pg-glow2)"/>
+
+  <!-- 星空 -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="86" r="1.6" opacity=".55"/><circle cx="238" cy="54" r="1.1" opacity=".35"/>
+    <circle cx="392" cy="96" r="1.4" opacity=".45"/><circle cx="516" cy="62" r="1" opacity=".3"/>
+    <circle cx="86" cy="210" r="1.2" opacity=".4"/><circle cx="196" cy="164" r="1.8" opacity=".5"/>
+    <circle cx="330" cy="206" r="1" opacity=".32"/><circle cx="470" cy="176" r="1.5" opacity=".45"/>
+    <circle cx="58" cy="330" r="1.3" opacity=".4"/><circle cx="150" cy="286" r="1" opacity=".3"/>
+    <circle cx="290" cy="312" r="1.6" opacity=".5"/><circle cx="420" cy="356" r="1.1" opacity=".34"/>
+    <circle cx="1040" cy="78" r="1.4" opacity=".4"/><circle cx="1146" cy="132" r="1.8" opacity=".46"/>
+    <circle cx="968" cy="118" r="1" opacity=".3"/><circle cx="1120" cy="596" r="1.5" opacity=".4"/>
+    <circle cx="1006" cy="630" r="1.1" opacity=".3"/><circle cx="600" cy="620" r="1.3" opacity=".36"/>
+  </g>
+  <!-- 流星 -->
+  <path d="M980 88 L1048 40" stroke="#f5c451" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1064 74 L1112 42" stroke="#f5c451" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- 左侧文案 -->
+  <text x="72" y="146" font-family="ui-monospace,Consolas,monospace" font-size="14"
+        fill="#7d92b0" letter-spacing="2.6">CASE 03 / WINDOWS DESKTOP · 2026</text>
+  <text x="70" y="222" font-family="system-ui,sans-serif" font-size="56" font-weight="700"
+        fill="#f7faff" letter-spacing="-0.5">PORT GUARDIAN</text>
+  <text x="72" y="258" font-family="ui-monospace,Consolas,monospace" font-size="16"
+        fill="#36bfef" letter-spacing="3">LOCAL PORTS · PROCESS · CONTAINERS</text>
+  <line x1="72" y1="288" x2="556" y2="288" stroke="#ffffff" stroke-opacity=".16"/>
+  <rect x="72" y="304" width="34" height="2.5" fill="#f5c451"/>
+
+  <text x="72" y="340" font-family="system-ui,sans-serif" font-size="17" fill="#a9bdd6">谁占着端口、它属于谁、能不能安全关掉</text>
+  <text x="72" y="372" font-family="ui-monospace,Consolas,monospace" font-size="14.5" fill="#8298b5">IP Helper API · TCP / UDP · IPv4 / IPv6</text>
+  <text x="72" y="400" font-family="ui-monospace,Consolas,monospace" font-size="14.5" fill="#8298b5">Docker Engine · WSL · 虚拟机识别</text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <text x="72" y="492" font-size="32" font-weight="700" fill="#f7faff">7.5k</text>
+    <text x="72" y="514" font-size="11" fill="#6b7f9c" letter-spacing="2">LINES</text>
+    <line x1="150" y1="468" x2="150" y2="518" stroke="#ffffff" stroke-opacity=".14"/>
+    <text x="178" y="492" font-size="32" font-weight="700" fill="#f7faff">22</text>
+    <text x="178" y="514" font-size="11" fill="#6b7f9c" letter-spacing="2">TESTS</text>
+    <line x1="242" y1="468" x2="242" y2="518" stroke="#ffffff" stroke-opacity=".14"/>
+    <text x="270" y="492" font-size="32" font-weight="700" fill="#f7faff">1</text>
+    <text x="270" y="514" font-size="11" fill="#6b7f9c" letter-spacing="2">EXE</text>
+  </g>
+
+  <!-- 主窗口 -->
+  <rect x="620" y="140" width="508" height="420" rx="14" fill="#f6f8fc"/>
+  <g clip-path="url(#pg-win)">
+    <!-- 标题栏 -->
+    <rect x="620" y="140" width="508" height="46" fill="#eef2f7"/>
+    <circle cx="644" cy="163" r="6" fill="#ff6b73"/>
+    <circle cx="664" cy="163" r="6" fill="#f5c451"/>
+    <circle cx="684" cy="163" r="6" fill="#25a86b"/>
+    <text x="1104" y="168" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+          font-size="12" fill="#667085">PortGuardian 1.1.0</text>
+
+    <!-- 表头 -->
+    <rect x="620" y="186" width="508" height="34" fill="#f3f6fa"/>
+    <line x1="620" y1="219" x2="1128" y2="219" stroke="#e7ecf3"/>
+    <text x="646" y="208" font-family="system-ui,sans-serif" font-size="12" fill="#667085">端口</text>
+    <text x="740" y="208" font-family="system-ui,sans-serif" font-size="12" fill="#667085">服务</text>
+    <text x="936" y="208" font-family="system-ui,sans-serif" font-size="12" fill="#667085">状态</text>
+    <text x="1104" y="208" text-anchor="end" font-family="system-ui,sans-serif" font-size="12" fill="#667085">PID</text>
+
+    <!-- 数据行 -->
+    <line x1="620" y1="256" x2="1128" y2="256" stroke="#e7ecf3"/>
+    <line x1="620" y1="293" x2="1128" y2="293" stroke="#e7ecf3"/>
+    <line x1="620" y1="330" x2="1128" y2="330" stroke="#e7ecf3"/>
+    <rect x="620" y="330" width="508" height="37" fill="#e8f1ff"/>
+    <line x1="620" y1="367" x2="1128" y2="367" stroke="#e7ecf3"/>
+    <line x1="620" y1="404" x2="1128" y2="404" stroke="#e7ecf3"/>
+
+    <g font-family="ui-monospace,Consolas,monospace" font-size="14">
+      <text x="646" y="245" fill="#172033" font-weight="700">1883</text>
+      <text x="740" y="245" fill="#172033">MQTT / EMQX</text>
+      <text x="1104" y="245" text-anchor="end" fill="#98a2b3">7216</text>
+      <rect x="936" y="230" width="62" height="21" rx="4" fill="#e9f8f2"/>
+      <text x="967" y="245" text-anchor="middle" fill="#16865a" font-size="11.5">监听</text>
+
+      <text x="646" y="282" fill="#172033" font-weight="700">8080</text>
+      <text x="740" y="282" fill="#172033">Spring Boot</text>
+      <text x="1104" y="282" text-anchor="end" fill="#98a2b3">15320</text>
+      <rect x="936" y="267" width="62" height="21" rx="4" fill="#e9f8f2"/>
+      <text x="967" y="282" text-anchor="middle" fill="#16865a" font-size="11.5">监听</text>
+
+      <text x="646" y="319" fill="#172033" font-weight="700">3306</text>
+      <text x="740" y="319" fill="#172033">MySQL 8</text>
+      <text x="1104" y="319" text-anchor="end" fill="#98a2b3">9844</text>
+      <rect x="936" y="304" width="62" height="21" rx="4" fill="#fff5dc"/>
+      <text x="967" y="319" text-anchor="middle" fill="#a66a00" font-size="11.5">监听</text>
+
+      <text x="646" y="356" fill="#172033" font-weight="700">6379</text>
+      <text x="740" y="356" fill="#172033">Redis</text>
+      <text x="1104" y="356" text-anchor="end" fill="#98a2b3">1108</text>
+      <rect x="936" y="341" width="62" height="21" rx="4" fill="#f1edff"/>
+      <text x="967" y="356" text-anchor="middle" fill="#6347d9" font-size="11.5">Docker</text>
+
+      <text x="646" y="393" fill="#172033" font-weight="700">5432</text>
+      <text x="740" y="393" fill="#172033">PostgreSQL</text>
+      <text x="1104" y="393" text-anchor="end" fill="#98a2b3">12660</text>
+      <rect x="936" y="378" width="62" height="21" rx="4" fill="#e9f8f2"/>
+      <text x="967" y="393" text-anchor="middle" fill="#16865a" font-size="11.5">监听</text>
+    </g>
+
+    <!-- 状态栏 -->
+    <rect x="620" y="512" width="508" height="48" fill="#f3f6fa"/>
+    <line x1="620" y1="512" x2="1128" y2="512" stroke="#e1e7f0"/>
+    <circle cx="644" cy="536" r="4" fill="#25a86b"/>
+    <text x="656" y="541" font-family="system-ui,sans-serif" font-size="12" fill="#667085">5 秒自动刷新</text>
+    <text x="1104" y="541" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+          font-size="11.5" fill="#667085">PORT_OPEN ×2 · 已写入 operation.log</text>
+  </g>
+
+  <rect x="620" y="140" width="508" height="420" rx="14" fill="none" stroke="#e1e7f0" stroke-width="1.2"/>
+
+  <text x="1128" y="600" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+        font-size="11.5" fill="#6b7f9c" letter-spacing="1.6">自包含单文件 EXE · 托盘常驻</text>
+  <text x="1128" y="640" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+        font-size="11" fill="#42566f" letter-spacing="2">PRIVATE REPOSITORY</text>
+</svg>

@@ -28,11 +28,7 @@
 |---|------|------|--------|------|
 | 01 | [SP-WG200C 厕位监测系统](#01-sp-wg200c-厕位监测系统) | IoT · 全栈 | Spring Boot / Vue 3 / EMQX / MySQL / Redis / Docker | 可运行 · 私有 |
 | 02 | [飞书审批驱动的系统状态](#02-飞书审批驱动的系统状态) | 企业集成 · 自动化 | Java 17 / 飞书 oapi-sdk / SQLite / Docker | 可运行 · 私有 |
-| 03 | 示例 · 桌面工具 | 桌面端 | C# / .NET / WinForms | 可运行 · 私有 |
-| 04 | 示例 · 小程序 | 移动端 | uni-app / Vue 3 / 云开发 | 开发中 · 私有 |
-| 05 | 示例 · 自动化脚本 | 自动化 | Python / Playwright / PowerShell | 可运行 · 公开 |
-
-> 03–05 是仓库自带的**占位条目**，用来演示卡片布局。在 `data/projects.js` 里改成你自己的项目，或直接删掉。
+| 03 | [PortGuardian 端口管理工具](#03-portguardian-端口管理工具) | 桌面端 · Windows | C# / .NET 8 / WPF / Win32 P/Invoke | 可运行 · 私有 |
 
 ---
 
@@ -129,11 +125,55 @@ SP-WG200C 网关 → MQTT/EMQX → Spring Boot → MySQL + Redis → WebSocket �
 
 ---
 
+### 03. PortGuardian 端口管理工具
+
+> 面向 Windows 10/11 的本地端口查看与进程管理工具——谁占着端口、它属于谁、能不能安全关掉。
+
+```
+IP Helper API → TCP/UDP + IPv4/IPv6 端口表 → 进程身份关联 → 开发服务 / 容器 / 虚拟机识别 → 托盘常驻监控
+```
+
+| 指标 | 值 |
+|------|----|
+| 代码规模 | 93 个 cs/xaml · 约 7.5k 行 |
+| 测试 | 22 个测试文件 |
+| 页签 | 当前端口 / 开发环境 / 日志 |
+| 发布 | 自包含单文件 EXE（免装 .NET）+ Inno Setup 安装包 |
+
+**关键设计**
+
+- **直取内核表**：`iphlpapi.dll` 的 `GetExtendedTcpTable` / `GetExtendedUdpTable` 一次读全 TCP、UDP、IPv4、IPv6；`ERROR_INSUFFICIENT_BUFFER` 触发缓冲重取（最多 3 轮），进程信息 4 路并发补齐，扫描期间界面不阻塞。
+- **结束进程三重校验**：系统关键进程保护名单（system / svchost / lsass / csrss…）+ 完整进程树递归检查 + 操作前复核 PID、进程名、启动时间，任一项对不上就拒绝。
+- **变化监控不误报**：首个快照只当基线，已有监听不会被当成「新开放」；之后按 endpoint 做 diff，产出 `PORT_OPEN` / `PORT_CLOSED` 写入 `operation.log`。
+- **归属识别三层**：WMI 取命令行 → 分类器识别开发服务（MQTT / Spring Boot / MySQL / Redis / PostgreSQL / EMQX）→ 再区分 Docker（`npipe://` / `unix://` 调 Engine API 拿容器名与发布端口）、WSL 转发，以及 VMware / VirtualBox / Hyper-V / QEMU 宿主进程。
+- **桌面工程**：托盘常驻、单实例命令转发（`--minimized` / `--open` / `--exit`）、HKCU 开机启动，配置用同目录临时文件原子替换；高 DPI（PerMonitorV2）与 x64 自包含单文件发布。
+- **设计系统先行**：`design.md` 冻结 Blue Night Workspace 的配色、字号、间距与组件规格（正文对比度 ≥ 4.5:1），页面只准引用主题资源，不许自行新增近似色。
+- **远程扩展**：新增 Agent 与 Remote.Contracts（节点身份、心跳、快照与增量检测），留下 24 小时 soak 验证记录与 RC1 压力 / TCP / UDP / Docker 证据目录。
+
+<details>
+<summary>展开：扫描与识别链路</summary>
+
+```
+IP Helper API（iphlpapi.dll）
+  GetExtendedTcpTable / GetExtendedUdpTable   IPv4 / IPv6 × TCP / UDP
+      │  ERROR_INSUFFICIENT_BUFFER → 重取缓冲（≤ 3 轮）
+      ▼
+  PortScannerService → 4 路并发补进程信息（名称 / 路径 / 启动时间 / 用户 / 内存）
+      ▼
+  ServiceClassifier：WMI 命令行 → 开发服务 → Docker / WSL / 虚拟机
+      ▼
+  PortMonitorService：首帧建基线 → diff → PORT_OPEN / PORT_CLOSED → operation.log
+```
+</details>
+
+---
+
 ## 技能
 
 | 分组 | 内容 |
 |------|------|
 | Backend | Java 17 · Spring Boot · Spring Data JPA · REST · WebSocket · MQTT / Spring Integration · 飞书开放平台 SDK · JUnit 5 |
+| Desktop | C# / .NET 8 · WPF / XAML · MVVM · Win32 P/Invoke · WMI · Docker Engine API · Inno Setup · xUnit |
 | Frontend | Vue 3 · Vite · 原生 JS · HTML / CSS · 响应式布局 · WebSocket 客户端 |
 | Infra & Data | Docker / Compose · MySQL 8 · SQLite · Redis · EMQX · Nginx · Prometheus / Actuator |
 | Tooling | Git / Gitee · PowerShell · Node.js · Linux 运维 · 压力测试脚本 |
@@ -199,6 +239,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 
 ## 更新日志
 
+- **2026-12** 收录 PortGuardian 端口管理工具（C# / WPF 桌面端），移除三条占位示例。
 - **2026-12** Gitee Pages 下线应对：新增 `tools/build-standalone.mjs`（单文件构建）与 `deploy/publish.ps1`（GitHub / Cloudflare / Netlify / Vercel / 自有服务器五种发布路径）。
 - **2026-12** 收录「飞书审批驱动的系统状态」：审批事件 → 系统状态的可靠性链路、离线对账与补偿。
 - **2026-12** 仓库建立：数据驱动的单页作品集，收录 SP-WG200C 厕位监测系统。
