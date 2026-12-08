@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="占位封面">
+  <defs>
+    <linearGradient id="ph-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111120"/>
+      <stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <pattern id="ph-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#ph-bg)"/>
+  <rect width="1200" height="675" fill="url(#ph-grid)"/>
+  <g stroke="#7c5cff" stroke-opacity=".35" stroke-width="2" fill="none">
+    <rect x="440" y="250" width="320" height="176" rx="18"/>
+    <path d="M440 300 H760"/>
+    <circle cx="466" cy="276" r="7" fill="#f472b6" fill-opacity=".6" stroke="none"/>
+    <circle cx="492" cy="276" r="7" fill="#fbbf24" fill-opacity=".6" stroke="none"/>
+    <circle cx="518" cy="276" r="7" fill="#34d399" fill-opacity=".6" stroke="none"/>
+  </g>
+  <text x="600" y="370" text-anchor="middle"
+        font-family="ui-monospace,Consolas,monospace" font-size="26" fill="#ffffff" fill-opacity=".55" letter-spacing="3">NO COVER</text>
+  <text x="600" y="404" text-anchor="middle"
+        font-family="ui-monospace,Consolas,monospace" font-size="17" fill="#ffffff" fill-opacity=".28" letter-spacing="1">assets/covers/你的项目.svg</text>
+</svg>

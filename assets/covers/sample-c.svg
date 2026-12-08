@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="示例项目 C 封面">
+  <defs>
+    <linearGradient id="sc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06120f"/>
+      <stop offset=".6" stop-color="#050c0a"/>
+      <stop offset="1" stop-color="#040807"/>
+    </linearGradient>
+    <radialGradient id="sc-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sc-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#34d399" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sc-bg)"/>
+  <rect width="1200" height="675" fill="url(#sc-grid)"/>
+  <ellipse cx="600" cy="330" rx="430" ry="300" fill="url(#sc-glow)"/>
+
+  <text x="72" y="146" font-family="ui-monospace,Consolas,monospace" font-size="14"
+        fill="#5c8677" letter-spacing="2.6">SAMPLE 04 / AUTOMATION</text>
+  <text x="1128" y="146" text-anchor="end" font-family="ui-monospace,Consolas,monospace"
+        font-size="13" fill="#456b5e" letter-spacing="1.8">占位封面</text>
+
+  <!-- 流程链 -->
+  <g stroke="#34d399" stroke-opacity=".45" stroke-width="2" fill="none">
+    <path d="M356 342 H474"/>
+    <path d="M726 342 H844"/>
+    <path d="M604 402 V466 H844 V402"/>
+  </g>
+  <g fill="#34d399" fill-opacity=".7">
+    <path d="M470 336 L482 342 L470 348 Z"/>
+    <path d="M722 336 L734 342 L722 348 Z"/>
+    <path d="M838 460 L844 472 L850 460 Z" transform="rotate(180 844 466)"/>
+  </g>
+
+  <circle cx="412" cy="342" r="58" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".5" stroke-width="1.8"/>
+  <text x="412" y="338" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#a7f3d0">TRIGGER</text>
+  <text x="412" y="360" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5f8f7c">定时 / 事件</text>
+
+  <rect x="482" y="286" width="228" height="112" rx="14" fill="#34d399" fill-opacity=".10" stroke="#34d399" stroke-opacity=".45" stroke-width="1.8"/>
+  <text x="596" y="334" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#a7f3d0">RUN STEPS</text>
+  <text x="596" y="358" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5f8f7c">浏览器自动化 · 重试</text>
+
+  <circle cx="902" cy="342" r="58" fill="#22d3ee" fill-opacity=".10" stroke="#22d3ee" stroke-opacity=".45" stroke-width="1.8"/>
+  <text x="902" y="338" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#a5f3fc">REPORT</text>
+  <text x="902" y="360" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5b8794">结果 / 通知</text>
+
+  <rect x="482" y="466" width="228" height="86" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="596" y="502" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#9fb8ae">FAILURE PATH</text>
+  <text x="596" y="526" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5f7a70">失败 → 重跑</text>
+
+  <text x="600" y="620" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"
+        font-size="15" fill="#7fae9c" letter-spacing="3">PYTHON · PLAYWRIGHT · POWERSHELL</text>
+</svg>

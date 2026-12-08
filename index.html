@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>夏晴眩 · 作品集 / Portfolio</title>
+<meta name="description" content="夏晴眩（summer-clear-sky）的项目作品集：物联网数据链路、后端服务、前端界面与 Docker 部署运维。私有仓库只展示公开摘要。" />
+<meta property="og:title" content="夏晴眩 · 作品集" />
+<meta property="og:description" content="IoT / 后端 / 前端 / 部署 —— 一条真正跑得通的链路。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<style>
+:root{
+  --bg:#07070c;
+  --bg-2:#0a0a12;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.18);
+  --text:#ededf2;
+  --muted:#9d9daf;
+  --faint:#6b6b7d;
+  --a1:#7c5cff;
+  --a2:#22d3ee;
+  --a3:#f472b6;
+  --ok:#34d399;
+  --radius:18px;
+  --maxw:1100px;
+  --mono:ui-monospace,"Cascadia Code",Consolas,"SFMono-Regular",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 背景光晕 + 网格 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60vw 60vw at 12% -10%,rgba(124,92,255,.20),transparent 60%),
+    radial-gradient(50vw 50vw at 88% 4%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(60vw 40vw at 60% 100%,rgba(244,114,182,.10),transparent 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 20%,#000 20%,transparent 78%);
+}
+::selection{background:rgba(124,92,255,.45)}
+
+.wrap{width:min(100% - 40px,var(--maxw));margin-inline:auto}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- 顶栏 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(7,7,12,.62);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.2px}
+.brand .dot{width:9px;height:9px;border-radius:99px;background:linear-gradient(135deg,var(--a2),var(--a1));box-shadow:0 0 14px rgba(124,92,255,.8)}
+.brand span.slug{color:var(--faint);font-weight:400;font-size:.78rem;font-family:var(--mono)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{
+  padding:8px 12px;border-radius:10px;color:var(--muted);font-size:.9rem;
+  transition:color .18s,background .18s;
+}
+.nav a:hover{color:var(--text);background:var(--panel)}
+.nav .ext{border:1px solid var(--line);color:var(--text)}
+.nav .ext:hover{border-color:var(--line-strong);background:var(--panel-2)}
+
+/* ---------- 首屏 ---------- */
+.hero{padding:76px 0 44px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+  padding:6px 12px 6px 10px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);font-size:.78rem;color:var(--muted);font-family:var(--mono);
+}
+.eyebrow i{width:7px;height:7px;border-radius:99px;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{
+  margin:0 0 6px;font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.08;letter-spacing:-.02em;font-weight:750;
+}
+h1 .grad{background:linear-gradient(108deg,var(--a2),var(--a1) 45%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--faint);font-family:var(--mono);font-size:.86rem;margin:0 0 20px}
+.tagline{max-width:36ch;color:var(--muted);font-size:1.06rem;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;
+  font-size:.92rem;font-weight:600;cursor:pointer;border:1px solid transparent;
+  transition:transform .16s,box-shadow .2s,border-color .2s,background .2s;
+}
+.btn-primary{
+  background:linear-gradient(120deg,var(--a1),#5b8cff 55%,var(--a2));
+  color:#0a0a12;box-shadow:0 10px 34px -12px rgba(124,92,255,.9);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -14px rgba(124,92,255,1)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--line-strong);background:var(--panel-2);transform:translateY(-2px)}
+.avatar{width:clamp(120px,15vw,168px);aspect-ratio:1;border-radius:26px;border:1px solid var(--line-strong);box-shadow:0 24px 70px -30px rgba(34,211,238,.6)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:52px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+.stat{background:var(--bg-2);padding:18px 20px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1;font-family:var(--mono);letter-spacing:-.03em}
+.stat span{color:var(--faint);font-size:.78rem;letter-spacing:.4px}
+
+/* ---------- 区块标题 ---------- */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.sec-head h2{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.sec-head h2 small{display:block;color:var(--faint);font-family:var(--mono);font-size:.74rem;font-weight:400;letter-spacing:.6px;margin-top:4px}
+.sec-head .count{color:var(--faint);font-family:var(--mono);font-size:.8rem}
+
+/* ---------- 工具条 ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.search{position:relative;flex:1 1 240px;min-width:200px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.search input{
+  width:100%;padding:11px 14px 11px 40px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);color:var(--text);
+  font:inherit;font-size:.9rem;outline:none;transition:border-color .2s,background .2s;
+}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:rgba(124,92,255,.6);background:var(--panel-2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font-size:.82rem;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{color:var(--text);border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{
+  color:#0a0a12;font-weight:650;border-color:transparent;
+  background:linear-gradient(120deg,var(--a2),var(--a1));
+}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:20px}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  cursor:pointer;outline:none;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),border-color .22s,box-shadow .28s;
+  animation:rise .55s both;animation-delay:calc(var(--i,0) * 55ms);
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card:hover,.card:focus-visible{
+  transform:translateY(-5px);border-color:rgba(124,92,255,.5);
+  box-shadow:0 26px 60px -28px rgba(124,92,255,.85),0 0 0 1px rgba(124,92,255,.18) inset;
+}
+.card .cover{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#0b0b13}
+.card .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.card:hover .cover img{transform:scale(1.045)}
+.badge{
+  position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:99px;font-size:.7rem;font-family:var(--mono);letter-spacing:.4px;
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;
+  background:rgba(10,10,18,.55);
+}
+.badge.lock::before{content:"🔒";font-size:.7rem}
+.badge.open{border-color:rgba(52,211,153,.5);color:#a7f3d0}
+.badge.open::before{content:"●";color:var(--ok);font-size:.6rem}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card h3{margin:0;font-size:1.04rem;font-weight:650;letter-spacing:-.01px;line-height:1.35}
+.card .year{color:var(--faint);font-family:var(--mono);font-size:.74rem;flex:none}
+.card .tag{margin:0;color:var(--muted);font-size:.86rem;min-height:2.9em}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{
+  font-family:var(--mono);font-size:.72rem;padding:3px 8px;border-radius:6px;
+  border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);
+}
+.stack .more{color:var(--faint)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);font-family:var(--mono)}
+.status i{width:6px;height:6px;border-radius:99px;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.status.wip i{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
+.status.paused i{background:var(--faint);box-shadow:none}
+.more-btn{
+  background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;
+  padding:6px 11px;font:inherit;font-size:.78rem;cursor:pointer;transition:all .18s;
+}
+.more-btn:hover{background:var(--panel-2);border-color:var(--line-strong)}
+.empty{
+  display:none;padding:44px 20px;text-align:center;color:var(--faint);
+  border:1px dashed var(--line);border-radius:var(--radius);font-size:.92rem;
+}
+.empty.show{display:block}
+
+/* ---------- 技能 ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:var(--panel);transition:border-color .2s,background .2s}
+.skill-card:hover{border-color:rgba(34,211,238,.35);background:var(--panel-2)}
+.skill-card h3{margin:0 0 12px;font-size:.86rem;color:var(--a2);font-family:var(--mono);letter-spacing:.5px;text-transform:uppercase}
+.skill-card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.skill-card li{font-size:.83rem;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 9px}
+
+/* ---------- 联系 ---------- */
+.contact{
+  border:1px solid var(--line);border-radius:22px;padding:34px 32px;
+  background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(34,211,238,.06) 55%,transparent);
+  display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;
+}
+.contact h2{margin:0 0 8px;font-size:1.35rem}
+.contact p{margin:0;color:var(--muted);max-width:52ch;font-size:.92rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+
+/* ---------- 详情弹窗 ---------- */
+dialog{
+  border:none;padding:0;background:transparent;color:var(--text);
+  max-width:min(760px,94vw);width:100%;max-height:88vh;
+}
+dialog::backdrop{background:rgba(4,4,8,.72);backdrop-filter:blur(6px)}
+.dlg{
+  border:1px solid var(--line-strong);border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#12121c,#0a0a12);
+  box-shadow:0 40px 120px -40px #000;
+  max-height:88vh;display:flex;flex-direction:column;
+}
+.dlg .hero-img{position:relative;aspect-ratio:16/9;max-height:44vh;overflow:hidden;border-bottom:1px solid var(--line);flex:none}
+.dlg .hero-img img{width:100%;height:100%;object-fit:cover}
+.dlg .close{
+  position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(10,10,18,.6);color:#fff;
+  cursor:pointer;font-size:1rem;line-height:1;backdrop-filter:blur(8px);
+}
+.dlg .close:hover{background:rgba(244,114,182,.35)}
+.dlg .content{padding:24px 26px 26px;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:1.45rem}
+.dlg .kicker{color:var(--faint);font-family:var(--mono);font-size:.76rem;margin-bottom:16px}
+.dlg .desc{color:var(--muted);margin:0 0 22px}
+.dlg h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.8px;text-transform:uppercase;color:var(--a2);font-family:var(--mono)}
+.dlg ul{margin:0 0 22px;padding-left:0;list-style:none;display:grid;gap:8px}
+.dlg ul li{display:flex;gap:10px;color:var(--muted);font-size:.9rem}
+.dlg ul li::before{content:"▸";color:var(--a1);flex:none}
+.dlg .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:0 0 22px}
+.dlg .metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.dlg .metric b{display:block;font-family:var(--mono);font-size:1.15rem}
+.dlg .metric span{color:var(--faint);font-size:.74rem}
+.dlg .actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:48px}
+  .avatar{width:118px;grid-row:1}
+  .stats{grid-template-columns:1fr;margin-top:36px}
+  .nav .hide-sm{display:none}
+  h1{font-size:clamp(2rem,9vw,2.8rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body::before,body::after,.site-header,.toolbar,.cta{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="dot" aria-hidden="true"></span>
+      夏晴眩 <span class="slug">summer-clear-sky</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="#projects">项目</a>
+      <a class="hide-sm" href="#skills">技能</a>
+      <a class="hide-sm" href="#contact">联系</a>
+      <a class="ext" id="nav-gitee" href="https://gitee.com/summer-clear-sky" target="_blank" rel="noopener">Gitee ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <section class="hero wrap" style="padding-bottom:0">
+    <div>
+      <div class="eyebrow"><i aria-hidden="true"></i><span id="eyebrow-text">OPEN FOR COLLABORATION</span></div>
+      <h1>把信号接成<span class="grad">完整链路</span></h1>
+      <p class="hero-sub">// IoT · 后端服务 · 前端界面 · 部署运维</p>
+      <p class="tagline" id="hero-tagline">从硬件网关的原始报文，到数据库里的一条历史记录，再到屏幕上一格实时状态——我负责把这三段接成能跑起来的东西。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">查看项目 →</a>
+        <a class="btn btn-ghost" id="hero-gitee" href="https://gitee.com/summer-clear-sky" target="_blank" rel="noopener">Gitee 主页</a>
+        <a class="btn btn-ghost" id="hero-mail" href="#contact">联系我</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-total">—</b><span>项目总数</span></div>
+        <div class="stat"><b id="stat-private">—</b><span>私有仓库</span></div>
+        <div class="stat"><b id="stat-stack">—</b><span>技术栈</span></div>
+      </div>
+    </div>
+    <img class="avatar" src="assets/avatar.svg" alt="夏晴眩的头像" width="168" height="168" />
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects" class="wrap">
+    <div class="sec-head">
+      <h2>项目<small>PROJECTS / 私有仓库公开摘要</small></h2>
+      <span class="count" id="count-label"></span>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="搜索项目 / 技术栈，如 MQTT、Vue" autocomplete="off" aria-label="搜索项目" />
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="按标签筛选"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">没有匹配的项目，换个关键词试试。</div>
+    <noscript><p style="color:var(--faint)">项目列表由 JavaScript 渲染，请在浏览器启用脚本。</p></noscript>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills" class="wrap">
+    <div class="sec-head">
+      <h2>技能<small>SKILLS / 实际用过的那部分</small></h2>
+    </div>
+    <div class="skill-grid" id="skill-grid"></div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" class="wrap">
+    <div class="contact">
+      <div>
+        <h2>想看看某个私有仓库？</h2>
+        <p>这里的项目都在私有仓库里，页面只展示公开摘要。需要源码或演示，在 Gitee 上发消息说明用途，我会单独开权限。</p>
+      </div>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> 夏晴眩 · 本页仅展示私有仓库的公开摘要，代码不公开</span>
+    <span>Gitee Pages · <a id="foot-repo" href="https://gitee.com/summer-clear-sky/portfolio" target="_blank" rel="noopener">portfolio</a></span>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="hero-img">
+      <img id="dlg-cover" src="assets/covers/placeholder.svg" alt="" />
+      <button class="close" id="dlg-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="content">
+      <h2 id="dlg-title"></h2>
+      <div class="kicker" id="dlg-kicker"></div>
+      <p class="desc" id="dlg-desc"></p>
+      <div class="metrics" id="dlg-metrics"></div>
+      <h4>关键点</h4>
+      <ul id="dlg-highlights"></ul>
+      <h4>技术栈</h4>
+      <div class="stack" id="dlg-stack"></div>
+      <div class="actions" id="dlg-actions"></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="data/projects.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const DATA = window.PORTFOLIO || {};
+  const OWNER = DATA.owner || {};
+  const PROJECTS = (DATA.projects || []).slice();
+  const SKILLS = DATA.skills || [];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- 静态字段 ---------- */
+  if (OWNER.name) {
+    for (const el of document.querySelectorAll(".brand")) {
+      el.innerHTML = `<span class="dot" aria-hidden="true"></span>${esc(OWNER.name)} <span class="slug">${esc(OWNER.slug || "")}</span>`;
+    }
+  }
+  const gitee = OWNER.gitee || "https://gitee.com/summer-clear-sky";
+  for (const id of ["nav-gitee", "hero-gitee", "foot-repo"]) {
+    const el = $(id);
+    if (el) el.href = gitee;
+  }
+  if (OWNER.tagline) $("hero-tagline").textContent = OWNER.tagline;
+  if (OWNER.status) $("eyebrow-text").textContent = OWNER.status;
+  if (OWNER.repoName) $("foot-repo").textContent = OWNER.repoName;
+  $("year").textContent = new Date().getFullYear();
+
+  /* ---------- 技能 ---------- */
+  $("skill-grid").innerHTML = SKILLS.map((g) => `
+    <div class="skill-card">
+      <h3>${esc(g.group)}</h3>
+      <ul>${(g.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  /* ---------- 联系 ---------- */
+  const links = [{ label: "Gitee 主页 ↗", href: gitee, primary: true }];
+  if (OWNER.email) links.push({ label: `邮件 ${OWNER.email}`, href: `mailto:${OWNER.email}` });
+  if (OWNER.website) links.push({ label: "个人站点 ↗", href: OWNER.website });
+  $("contact-links").innerHTML = links.map((l) =>
+    `<a class="btn ${l.primary ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}"${l.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`).join("");
+
+  /* ---------- 统计 ---------- */
+  const stackSet = new Set();
+  PROJECTS.forEach((p) => (p.stack || []).forEach((s) => stackSet.add(s)));
+  $("stat-total").textContent = PROJECTS.length;
+  $("stat-private").textContent = PROJECTS.filter((p) => p.private).length;
+  $("stat-stack").textContent = stackSet.size;
+
+  /* ---------- 排序 ---------- */
+  const sorted = PROJECTS.slice().sort((a, b) => {
+    const oa = Number.isFinite(a.order) ? a.order : 999;
+    const ob = Number.isFinite(b.order) ? b.order : 999;
+    if (oa !== ob) return oa - ob;
+    return (Number(b.year) || 0) - (Number(a.year) || 0);
+  });
+
+  /* ---------- 标签 ---------- */
+  const allTags = [...new Set(PROJECTS.flatMap((p) => p.tags || []))].sort();
+  let activeTag = "";
+  const filterBox = $("filters");
+  filterBox.innerHTML = ["", ...allTags].map((t) =>
+    `<button class="chip" data-tag="${esc(t)}" aria-pressed="${t === "" }">${t === "" ? "全部" : esc(t)}</button>`).join("");
+  filterBox.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    activeTag = btn.dataset.tag;
+    filterBox.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+    render();
+  });
+
+  let query = "";
+  $("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+
+  /* ---------- 渲染卡片 ---------- */
+  const grid = $("grid");
+  const empty = $("empty");
+
+  const statusClass = (s) => (s === "开发中" ? "wip" : s === "暂停" ? "paused" : "");
+
+  function cardHtml(p, i) {
+    const stack = (p.stack || []).slice(0, 4);
+    const rest = (p.stack || []);
+    return `
+    <article class="card" tabindex="0" role="button" aria-label="查看项目：${esc(p.name)}" data-id="${esc(p.id)}" style="--i:${i}">
+      <div class="cover">
+        <img src="${esc(p.cover || "assets/covers/placeholder.svg")}" alt="${esc(p.name)} 封面" loading="lazy" decoding="async" />
+        <span class="badge ${p.private ? "lock" : "open"}">${p.private ? "私有仓库" : "公开"}</span>
+      </div>
+      <div class="body">
+        <div class="title-row"><h3>${esc(p.name)}</h3><span class="year">${esc(p.year || "")}</span></div>
+        <p class="tag">${esc(p.tagline || "")}</p>
+        <div class="stack">${stack.map((s) => `<span>${esc(s)}</span>`).join("")}${rest.length > 4 ? `<span class="more">+${rest.length - 4}</span>` : ""}</div>
+        <div class="foot">
+          <span class="status ${statusClass(p.status)}"><i aria-hidden="true"></i>${esc(p.status || "可运行")}</span>
+          <button class="more-btn" type="button">详情</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const list = sorted.filter((p) => {
+      const tagOk = !activeTag || (p.tags || []).includes(activeTag);
+      if (!tagOk) return false;
+      if (!query) return true;
+      const hay = [p.name, p.tagline, p.summary, ...(p.stack || []), ...(p.tags || [])].join(" ").toLowerCase();
+      return hay.includes(query);
+    });
+    grid.innerHTML = list.map(cardHtml).join("");
+    empty.classList.toggle("show", list.length === 0);
+    grid.style.display = list.length === 0 ? "none" : "";
+    $("count-label").textContent = query || activeTag ? `${list.length} / ${sorted.length} 个匹配` : `共 ${sorted.length} 个`;
+  }
+
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card) openDetail(card.dataset.id);
+  });
+  grid.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".card");
+    if (card) { e.preventDefault(); openDetail(card.dataset.id); }
+  });
+
+  /* ---------- 详情弹窗 ---------- */
+  const dlg = $("detail");
+  function openDetail(id) {
+    const p = sorted.find((x) => x.id === id);
+    if (!p) return;
+    $("dlg-cover").src = p.cover || "assets/covers/placeholder.svg";
+    $("dlg-cover").alt = `${p.name} 封面`;
+    $("dlg-title").textContent = p.name;
+    $("dlg-kicker").textContent = [p.en, p.year, p.status, p.private ? "私有仓库" : "公开仓库"].filter(Boolean).join("  ·  ");
+    $("dlg-desc").textContent = p.summary || p.tagline || "";
+    $("dlg-metrics").innerHTML = (p.metrics || []).map((m) =>
+      `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("");
+    $("dlg-metrics").style.display = (p.metrics || []).length ? "grid" : "none";
+    $("dlg-highlights").innerHTML = (p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("");
+    $("dlg-stack").innerHTML = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("");
+
+    const acts = [];
+    if (p.repo && !p.private) acts.push(`<a class="btn btn-primary" href="${esc(p.repo)}" target="_blank" rel="noopener">在 Gitee 查看源码 ↗</a>`);
+    if (p.demo) acts.push(`<a class="btn btn-ghost" href="${esc(p.demo)}" target="_blank" rel="noopener">在线演示 ↗</a>`);
+    const contactHref = OWNER.email ? `mailto:${OWNER.email}?subject=${encodeURIComponent("申请访问：" + p.name)}`
+                                    : (OWNER.gitee || gitee);
+    acts.push(`<a class="btn btn-ghost" href="${esc(contactHref)}"${contactHref.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${p.private ? "申请查看私有源码" : "联系我"}</a>`);
+    if (p.note) acts.push(`<span class="status" style="align-self:center"><i aria-hidden="true"></i>${esc(p.note)}</span>`);
+    $("dlg-actions").innerHTML = acts.join("");
+
+    dlg.showModal();
+  }
+  $("dlg-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => {
+    const box = dlg.querySelector(".dlg").getBoundingClientRect();
+    const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+    if (!inside) dlg.close();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

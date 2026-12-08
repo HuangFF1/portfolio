@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168" role="img" aria-label="夏晴眩 头像">
+  <defs>
+    <linearGradient id="av-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".55" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="av-sheen" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="av-c"><rect width="168" height="168" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#av-c)">
+    <rect width="168" height="168" fill="#0b0b13"/>
+    <rect width="168" height="168" fill="url(#av-g)"/>
+    <rect width="168" height="168" fill="url(#av-sheen)"/>
+    <circle cx="136" cy="28" r="52" fill="#ffffff" opacity=".12"/>
+    <circle cx="26" cy="156" r="46" fill="#000000" opacity=".20"/>
+    <path d="M-10 118 L60 48" stroke="#ffffff" stroke-opacity=".18" stroke-width="14" stroke-linecap="round"/>
+    <text x="84" y="113" text-anchor="middle"
+          font-family="'Microsoft YaHei','PingFang SC',system-ui,sans-serif"
+          font-size="84" font-weight="700" fill="#0a0a12" fill-opacity=".90">夏</text>
+  </g>
+  <rect x=".75" y=".75" width="166.5" height="166.5" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
+</svg>

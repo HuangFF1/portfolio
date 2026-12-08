@@ -1,0 +1,18 @@
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 依赖与构建
+node_modules/
+dist/
+*.log
+
+# 本地预览产物
+.serve/
+.preview/
