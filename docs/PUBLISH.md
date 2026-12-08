@@ -1,5 +1,9 @@
 # 推到 Gitee 并开通 Pages
 
+> ⚠️ **Gitee Pages 已于 2024 年下线**（官方回复「由于不可抗原因，Pages 服务已经下线，暂无具体计划再次上线」，帮助页 <https://gitee.com/help/articles/4228> 标题即「功能已下线」），服务菜单里不会再出现这个入口。
+>
+> 本文第 1、2 节（建仓库 + 推送）仍然有效；第 3 节及以后已过时，页面托管请改看 [DEPLOY-WEB.md](DEPLOY-WEB.md)。
+
 ## 0. 前置检查（本机已通过）
 
 ```powershell

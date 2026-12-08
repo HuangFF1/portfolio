@@ -18,7 +18,8 @@
 
 **私有仓库只在这里露出公开摘要**——架构怎么搭、关键问题怎么解、结果是什么。源码本身不公开，需要时按项目单独授权。
 
-- 🌐 在线预览：`https://summer-clear-sky.gitee.io/portfolio`（开通 Pages 后生效）
+- 🌐 在线预览：**待发布** —— Gitee Pages 已于 2024 年下线（官方回复「由于不可抗原因，Pages 服务已经下线」），替代路径见 [docs/DEPLOY-WEB.md](docs/DEPLOY-WEB.md)
+- 📦 免托管版本：`node tools/build-standalone.mjs` 生成 `dist/portfolio.html` —— 全内联单文件，双击即开，可当附件直接发人
 - 👤 Gitee 主页：<https://gitee.com/summer-clear-sky>
 
 ## 项目
@@ -149,9 +150,15 @@ portfolio/
 │  ├─ avatar.svg
 │  ├─ favicon.svg
 │  └─ covers/            # 每个项目一张 SVG 封面
+├─ tools/
+│  └─ build-standalone.mjs  # 构建 dist/site + dist/portfolio.html
+├─ deploy/
+│  ├─ publish.ps1        # 一键发布：github / cloudflare / netlify / vercel / server
+│  └─ nginx-portfolio.conf  # 自有服务器用的 nginx 配置
 ├─ docs/
 │  ├─ ADD-PROJECT.md     # 如何新增一条项目
-│  └─ PUBLISH.md         # 推到 Gitee + 开 Pages
+│  ├─ DEPLOY-WEB.md      # Gitee Pages 下线后的托管方案对比与步骤
+│  └─ PUBLISH.md         # 推到 Gitee 的流程（Pages 部分已过时）
 ├─ scripts/add-project.ps1
 ├─ LICENSE
 └─ README.md
@@ -165,6 +172,18 @@ portfolio/
 # 方式二：起个静态服务，更接近线上
 npx --yes serve .
 ```
+
+## 发布
+
+Gitee Pages 已下线（2024 年），平台选项与步骤见 [docs/DEPLOY-WEB.md](docs/DEPLOY-WEB.md)。一条命令：
+
+```powershell
+node tools/build-standalone.mjs                                        # 生成 dist/site + dist/portfolio.html
+powershell -ExecutionPolicy Bypass -File deploy\publish.ps1 -Target list      # 看选项
+powershell -ExecutionPolicy Bypass -File deploy\publish.ps1 -Target cloudflare # 或 github / netlify / vercel / server
+```
+
+`dist/portfolio.html` 是**全内联单文件**（CSS + JS + 数据 + 8 张 SVG 封面全在里面，零外部引用），双击可看，也能当附件发给别人。
 
 ## 更新内容
 
@@ -180,6 +199,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 
 ## 更新日志
 
+- **2026-12** Gitee Pages 下线应对：新增 `tools/build-standalone.mjs`（单文件构建）与 `deploy/publish.ps1`（GitHub / Cloudflare / Netlify / Vercel / 自有服务器五种发布路径）。
 - **2026-12** 收录「飞书审批驱动的系统状态」：审批事件 → 系统状态的可靠性链路、离线对账与补偿。
 - **2026-12** 仓库建立：数据驱动的单页作品集，收录 SP-WG200C 厕位监测系统。
 

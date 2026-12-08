@@ -16,3 +16,4 @@ dist/
 # 本地预览产物
 .serve/
 .preview/
+dist/
