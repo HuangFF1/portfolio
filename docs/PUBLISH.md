@@ -1,87 +1,61 @@
-# 推到 Gitee 并开通 Pages
+# 发布与托管
 
-> ⚠️ **Gitee Pages 已于 2024 年下线**（官方回复「由于不可抗原因，Pages 服务已经下线，暂无具体计划再次上线」，帮助页 <https://gitee.com/help/articles/4228> 标题即「功能已下线」），服务菜单里不会再出现这个入口。
->
-> 本文第 1、2 节（建仓库 + 推送）仍然有效；第 3 节及以后已过时，页面托管请改看 [DEPLOY-WEB.md](DEPLOY-WEB.md)。
+当前状态：**已上线 → <https://HuangFF1.github.io/portfolio/>**（GitHub Pages，push 自动部署）
 
-## 0. 前置检查（本机已通过）
+| 远端 | 地址 | 状态 |
+|---|---|---|
+| `origin` | `git@gitee.com:summer-clear-sky/portfolio.git` | ✅ 已推送，仅作代码仓库（Gitee Pages 已于 2024 年下线） |
+| `github` | `git@github.com:HuangFF1/portfolio.git` | ✅ 已推送，GitHub Pages 站点源 |
 
-```powershell
-git --version                 # git 2.56 ✓
-ssh -T git@gitee.com          # Hi 夏晴眩(@summer-clear-sky)! ✓
-```
-
-SSH 已经能认证，后面全部用 `git@gitee.com:` 地址，不用输密码。
-
-## 1. 在 Gitee 建空仓库
-
-浏览器打开 <https://gitee.com/projects/new>：
-
-| 选项 | 填什么 |
-|------|--------|
-| 仓库名称 | `portfolio` |
-| 路径 | `summer-clear-sky/portfolio` |
-| 仓库介绍 | 夏晴眩的项目作品集 · IoT / 后端 / 前端 / 部署 |
-| 可见性 | **公开**（Pages 页面要给外人看，私有仓库无法公开访问） |
-| 初始化仓库 | **全部不勾**（不要 README、不要 .gitignore、不要许可证） |
-| 语言 / 模板 | 随意，建议 `JavaScript` |
-
-> 勾了「使用 Readme 初始化」会让首次 push 被拒，处理方式见文末「首次 push 被拒」。
-
-## 2. 首次推送
+## 日常发布（已配好，两条命令）
 
 ```powershell
 cd D:\测试\portfolio
+git add .
+git commit -m "update: 新增项目 X"
+git push origin main      # Gitee
+git push github main      # GitHub → Pages 约 1 分钟后自动重建
+```
+
+GitHub Pages 不需要像 Gitee 那样手动点「更新」，push 到 `main` 即触发构建。
+
+## 本次上线做了什么
+
+1. Gitee 建公开仓库 → 推送 `main`（保留双份代码）。
+2. GitHub 加本机 SSH 公钥（账号 `HuangFF1`）→ 建公开仓库 `portfolio` → 添加 `github` 远端并推送。
+3. 仓库 **Settings → Pages**：Source = `Deploy from a branch`，Branch = `main`，目录 `/ (root)`，勾选 **Enforce HTTPS**。
+4. 仓库根加 `.nojekyll`，跳过 Jekyll 处理，纯静态直出、构建更快。
+
+## 排错
+
+| 现象 | 原因 / 处理 |
+|---|---|
+| `https://HuangFF1.github.io/portfolio/` 返回 404 | Pages 还没构建完（等 1–2 分钟）；或 Source 分支不是 `main`；或仓库是 Private |
+| Settings 里没有 Pages 菜单 | 账号邮箱未验证：<https://github.com/settings/emails> |
+| 页面能开但卡片区空白、统计是「—」 | `data/projects.js` 没加载成功，先 `node --check data/projects.js`，再看浏览器控制台 |
+| 封面图不显示 | `assets/covers/` 路径写错或文件没推送；`loading="eager"` 已设为默认，避免懒加载在窄视口下不触发 |
+| push 被拒 `non-fast-forward` | 远端有提交：`git pull --rebase github main` 后重试 |
+| 想看构建日志 | 仓库 **Actions** 页，找 `pages build and deployment` |
+
+## 其他托管路径
+
+Gitee Pages、CODING Pages 均已下线；需要换平台时看 [DEPLOY-WEB.md](DEPLOY-WEB.md)（GitHub / Cloudflare Pages / Netlify / Vercel / 自有服务器 nginx，脚本 `deploy/publish.ps1`）。
+
+## 免托管版本
+
+```powershell
+node tools/build-standalone.mjs
+```
+
+产出 `dist/portfolio.html` —— CSS、JS、数据、6 张 SVG 封面全部 base64 内联，0 外部引用，双击即开，可当附件直接发人。
+
+## 附：Gitee 侧的历史步骤（保留备查）
+
+Gitee 仍是代码备份仓库，建仓/推送流程未变：
+
+```powershell
 git remote add origin git@gitee.com:summer-clear-sky/portfolio.git
 git push -u origin main
 ```
 
-已有提交时这步直接完成；若提示 `remote: …` 权限错误，回去确认公钥在 <https://gitee.com/profile/sshkeys>。
-
-## 3. 开通 Gitee Pages
-
-1. 仓库页顶部 **服务** → **Gitee Pages**。
-2. 首次使用要求**实名认证**，按提示走完（身份证 + 人脸）。
-3. 部署设置：
-   - 部署分支：`main`
-   - 部署目录：**留空**（仓库根目录就是站点根目录）
-   - 强制 HTTPS：**勾选**
-4. 点 **启动**，等 1–3 分钟。
-
-访问地址：
-
-```
-https://summer-clear-sky.gitee.io/portfolio
-```
-
-把这个地址填回 `README.md` 和 `data/projects.js` 里的 `website` 字段（可选）。
-
-## 4. 每次更新后
-
-Gitee Pages 免费版**不会自动重新部署**：
-
-```powershell
-git add .
-git commit -m "update: 新增项目 X"
-git push
-```
-
-然后回 Pages 页面点 **更新**（在同一个「服务 → Gitee Pages」里），等 1 分钟左右生效。
-
-Pro 版支持 push 后自动部署，个人免费版就手动点一下。
-
-## 5. 自定义域名（可选）
-
-需要 Gitee Pages Pro。开启后把域名 CNAME 解析到 `summer-clear-sky.gitee.io`，再在 Pages 设置里填域名并申请 HTTPS 证书。
-
-## 6. 常见问题
-
-| 现象 | 处理 |
-|------|------|
-| 首次 push 被拒：`fetch first` | 远端有初始化提交：`git pull --rebase origin main` 后再 push |
-| `Permission denied (publickey)` | 公钥没进 Gitee，或换了机器：`Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub \| Set-Clipboard` 粘贴到 SSH 公钥页 |
-| Pages 打开是 404 | 分支名写错（默认可能是 `master`），或 Pages 还没点「启动」；仓库必须是公开的 |
-| 页面空白、控制台报 `PORTFOLIO is undefined` | `data/projects.js` 语法错误：`node --check data/projects.js` |
-| 卡片封面不显示 | 路径写错或文件没提交；缺省会自动回落到 `placeholder.svg` |
-| 样式正常但中文乱码 | 文件必须以 **UTF-8（无 BOM）** 保存，Gitee Pages 的静态文件不带 charset 推断 |
-| 更新后线上还是旧版 | 忘了在 Pages 页面点「更新」 |
+公钥在 <https://gitee.com/profile/sshkeys>；`ssh -T git@gitee.com` 看到 `successfully authenticated` 即通。

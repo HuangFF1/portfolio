@@ -240,6 +240,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\add-project.ps1
 
 ## 更新日志
 
+- **2026-12-09** 上线 **<https://HuangFF1.github.io/portfolio/>**（GitHub Pages，push 自动部署）；封面改 eager 加载，补 `.nojekyll`。
 - **2026-12** 收录 PortGuardian 端口管理工具（C# / WPF 桌面端），移除三条占位示例。
 - **2026-12** Gitee Pages 下线应对：新增 `tools/build-standalone.mjs`（单文件构建）与 `deploy/publish.ps1`（GitHub / Cloudflare / Netlify / Vercel / 自有服务器五种发布路径）。
 - **2026-12** 收录「飞书审批驱动的系统状态」：审批事件 → 系统状态的可靠性链路、离线对账与补偿。
