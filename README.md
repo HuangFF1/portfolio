@@ -18,9 +18,10 @@
 
 **私有仓库只在这里露出公开摘要**——架构怎么搭、关键问题怎么解、结果是什么。源码本身不公开，需要时按项目单独授权。
 
-- 🌐 在线预览：**待发布** —— Gitee Pages 已于 2024 年下线（官方回复「由于不可抗原因，Pages 服务已经下线」），替代路径见 [docs/DEPLOY-WEB.md](docs/DEPLOY-WEB.md)
-- 📦 免托管版本：`node tools/build-standalone.mjs` 生成 `dist/portfolio.html` —— 全内联单文件，双击即开，可当附件直接发人
+- 🌐 在线预览：**<https://HuangFF1.github.io/portfolio/>**（GitHub Pages，push 自动部署）
 - 👤 Gitee 主页：<https://gitee.com/summer-clear-sky>
+- 📦 仓库：<https://gitee.com/summer-clear-sky/portfolio> · <https://github.com/HuangFF1/portfolio>
+- 📦 免托管版本：`node tools/build-standalone.mjs` 生成 `dist/portfolio.html` —— 全内联单文件，双击即开，可当附件直接发人
 
 ## 项目
 

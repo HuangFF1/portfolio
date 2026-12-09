@@ -16,7 +16,7 @@ window.PORTFOLIO = {
     tagline: "传感器的一次触发、审批单的一次通过、本机端口的一次占用——本质上都是信号。我的活是把它们接成能跑、能恢复、能运维的系统。",
     gitee: "https://gitee.com/summer-clear-sky",
     email: "",          // 填上邮箱才会出现在「联系」区，例如 "you@example.com"
-    website: "",        // 可选，个人博客 / 简历页
+    website: "https://HuangFF1.github.io/portfolio/",   // 公网作品集（GitHub Pages）
     repoName: "portfolio"
   },
 

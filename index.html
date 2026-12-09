@@ -352,7 +352,7 @@ dialog::backdrop{background:rgba(4,4,8,.72);backdrop-filter:blur(6px)}
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> 夏晴眩 · 本页仅展示私有仓库的公开摘要，代码不公开</span>
-    <span><a id="foot-repo" href="https://gitee.com/summer-clear-sky/portfolio" target="_blank" rel="noopener">portfolio</a> · 静态单页</span>
+    <span><a id="foot-repo" href="https://gitee.com/summer-clear-sky/portfolio" target="_blank" rel="noopener">portfolio</a> · 静态单页 · <a href="https://HuangFF1.github.io/portfolio/" target="_blank" rel="noopener">GitHub Pages</a></span>
   </div>
 </footer>
 
@@ -415,7 +415,7 @@ dialog::backdrop{background:rgba(4,4,8,.72);backdrop-filter:blur(6px)}
   /* ---------- 联系 ---------- */
   const links = [{ label: "Gitee 主页 ↗", href: gitee, primary: true }];
   if (OWNER.email) links.push({ label: `邮件 ${OWNER.email}`, href: `mailto:${OWNER.email}` });
-  if (OWNER.website) links.push({ label: "个人站点 ↗", href: OWNER.website });
+  if (OWNER.website) links.push({ label: "在线作品集 ↗", href: OWNER.website });
   $("contact-links").innerHTML = links.map((l) =>
     `<a class="btn ${l.primary ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}"${l.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`).join("");
 
@@ -463,7 +463,7 @@ dialog::backdrop{background:rgba(4,4,8,.72);backdrop-filter:blur(6px)}
     return `
     <article class="card" tabindex="0" role="button" aria-label="查看项目：${esc(p.name)}" data-id="${esc(p.id)}" style="--i:${i}">
       <div class="cover">
-        <img src="${esc(p.cover || "assets/covers/placeholder.svg")}" alt="${esc(p.name)} 封面" loading="lazy" decoding="async" />
+        <img src="${esc(p.cover || "assets/covers/placeholder.svg")}" alt="${esc(p.name)} 封面" loading="eager" decoding="async" />
         <span class="badge ${p.private ? "lock" : "open"}">${p.private ? "私有仓库" : "公开"}</span>
       </div>
       <div class="body">
